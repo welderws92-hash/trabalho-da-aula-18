@@ -1,0 +1,214 @@
+body {
+    font-family: Arial;
+    background: #141414;
+    position: relative;
+    z-index: 1;
+    color: white;
+    text-align: center;
+}
+
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px;
+}
+
+
+.card {
+    background: #181818;
+    width: 180px;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+
+.card:hover {
+    transform: scale(1.15);
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+
+.card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+
+.card-content {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+
+.card:hover .card-content {
+    opacity: 1;
+}
+
+.card h2 {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.card p {
+    margin: 2px 0;
+    font-size: 12px;
+    color: #ccc;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999;
+}
+
+
+.modal-content {
+    background: linear-gradient(135deg, #1c1c1c, #2a2a2a);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    width: 450px;
+    max-width: 90%;
+    text-align: center;
+
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+
+    animation: pop 0.3s ease;
+}
+
+
+.fechar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+
+@keyframes pop {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.input {
+    padding: 10px 15px;
+    border: none;
+    outline: none;
+    width: 280px;
+    background: #333;
+    color: white;
+    border-radius: 5px 0 0 5px;
+}
+
+.genero,
+.ano {
+    padding: 10px;
+    border: none;
+    outline: none;
+    background: #333;
+    color: white;
+}
+
+
+.botao {
+    padding: 10px 20px;
+    border: none;
+    background: #e50914;
+    color: white;
+    font-weight: bold;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: #ff1e1e;
+}
+
+.bg-filmes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    opacity: 0.08;
+
+}
+
+
+.bg-track {
+    display: flex;
+    width: max-content;
+    animation: scrollBg 60s linear infinite;
+}
+
+
+.bg-track img {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 8px;
+}
+
+@keyframes scrollBg {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.paginacao {
+    text-align: center;
+    margin: 20px;
+}
+
+.paginacao a {
+    padding: 10px 15px;
+    margin: 5px;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.paginacao a:hover {
+    background: red;
+}
